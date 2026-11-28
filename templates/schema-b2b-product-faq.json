@@ -1,0 +1,198 @@
+{
+  "_comment": "B2B product + organisation + FAQ JSON-LD template maintained by SHMLANG. Replace every placeholder in angle brackets. Validate at https://validator.schema.org before shipping. Note: JSON does not allow comments inside the data, so this _comment key is the only annotation field — delete it before publishing if your validator complains.",
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.example.com/#organization",
+      "name": "<Company name>",
+      "alternateName": "<Company name in other languages or abbreviations>",
+      "legalName": "<Registered legal entity name>",
+      "url": "https://www.example.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.example.com/#logo",
+        "url": "https://www.example.com/static/logo.png",
+        "contentUrl": "https://www.example.com/static/logo.png",
+        "width": 512,
+        "height": 512,
+        "caption": "<Company name>"
+      },
+      "image": { "@id": "https://www.example.com/#logo" },
+      "description": "<One sentence on what the company manufactures or supplies, and for whom. Plain facts only.>",
+      "foundingDate": "<YYYY>",
+      "numberOfEmployees": {
+        "@type": "QuantitativeValue",
+        "value": "<integer — only state a real figure>"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "<street address>",
+        "addressLocality": "<city>",
+        "addressRegion": "<state or province>",
+        "postalCode": "<postal code>",
+        "addressCountry": "<ISO 3166-1 alpha-2, e.g. CN>"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "<+country-code-number>",
+          "email": "<sales@example.com>",
+          "availableLanguage": ["en", "zh"],
+          "areaServed": ["US", "DE", "AU"]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "<support@example.com>",
+          "availableLanguage": ["en", "zh"]
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/<handle>",
+        "https://www.youtube.com/@<handle>",
+        "https://x.com/<handle>"
+      ],
+      "knowsAbout": [
+        "<core domain term 1>",
+        "<core domain term 2>",
+        "<core domain term 3>"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "<Product catalogue name>",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@id": "https://www.example.com/products/<slug>#product" }
+          }
+        ]
+      }
+    },
+
+    {
+      "@type": "WebSite",
+      "@id": "https://www.example.com/#website",
+      "url": "https://www.example.com/",
+      "name": "<Company name>",
+      "publisher": { "@id": "https://www.example.com/#organization" },
+      "inLanguage": "en",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.example.com/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.example.com/products/<slug>#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "<Product category>",
+          "item": "https://www.example.com/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "<Product name>",
+          "item": "https://www.example.com/products/<slug>"
+        }
+      ]
+    },
+
+    {
+      "@type": "Product",
+      "@id": "https://www.example.com/products/<slug>#product",
+      "name": "<Product name>",
+      "sku": "<manufacturer SKU>",
+      "mpn": "<manufacturer part number>",
+      "description": "<Two to three sentences: what the product is, what it is used for, and its key specification. Include the numbers a buyer would search for (capacity, power, dimensions, tolerance).>",
+      "image": [
+        "https://www.example.com/static/products/<slug>-1.jpg",
+        "https://www.example.com/static/products/<slug>-2.jpg"
+      ],
+      "url": "https://www.example.com/products/<slug>",
+      "brand": { "@id": "https://www.example.com/#organization" },
+      "manufacturer": { "@id": "https://www.example.com/#organization" },
+      "category": "<Product category, e.g. Industrial Machinery > Packaging Equipment>",
+      "material": "<primary material, if relevant>",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "<Specification name, e.g. Rated power>",
+          "value": "<value>",
+          "unitText": "<unit, e.g. kW>"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "<Specification name>",
+          "value": "<value>",
+          "unitText": "<unit>"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.example.com/products/<slug>",
+        "priceCurrency": "USD",
+        "price": "<numeric price, or omit if quote-only>",
+        "priceValidUntil": "<YYYY-MM-DD>",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": { "@id": "https://www.example.com/#organization" },
+        "areaServed": ["US", "DE", "AU"],
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnShippingFees"
+        }
+      }
+    },
+
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.example.com/products/<slug>#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "<A real question buyers ask, phrased the way they type it>",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<A direct 2-4 sentence answer. Lead with the answer, then the reason. No marketing language.>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "<What is the lead time for <product> to <country>?>",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<State the real production and shipping window. If it varies, say what it depends on.>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "<Can <product> be customised for a specific voltage or standard?>",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<State what is customisable and what the minimum order is.>"
+          }
+        }
+      ]
+    }
+  ]
+}

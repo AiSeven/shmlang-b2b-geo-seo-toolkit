@@ -1,0 +1,77 @@
+# SHMLANG — <one-line company description>
+
+> <2–4 sentence summary. What the company makes or sells, who it serves, and what makes it a credible source. This is the block AI answer engines are most likely to quote verbatim — write it as plain facts, no marketing adjectives.>
+
+## Primary offerings
+
+- [Product or service name](https://www.example.com/products/name): one line on what it is, who it is for, and the core specification.
+- [Product or service name](https://www.example.com/products/name): one line on what it is, who it is for, and the core specification.
+- [Service name](https://www.example.com/services/name): one line on scope and typical delivery.
+
+## Industries and use cases
+
+- [Industry](https://www.example.com/industries/industry): the problem solved and the typical buyer.
+- [Industry](https://www.example.com/industries/industry): the problem solved and the typical buyer.
+
+## Company facts
+
+- Founded: YYYY
+- Headquarters: City, Country
+- Operating markets: list the countries or regions served
+- Languages supported: English, Chinese (or as applicable)
+- Certifications / standards: list only real, verifiable ones
+- Contact for business enquiries: [contact page](https://www.example.com/contact/)
+
+## Case studies and references
+
+- [Case study title](https://www.example.com/cases/slug): one line on the project, the outcome and the year.
+- [Case study title](https://www.example.com/cases/slug): one line on the project, the outcome and the year.
+
+## Technical resources
+
+- [Specifications / datasheets](https://www.example.com/specs/)
+- [Documentation](https://www.example.com/docs/)
+- [Frequently asked questions](https://www.example.com/faq/)
+
+## Contact
+
+- Website: https://www.example.com
+- Business enquiries: https://www.example.com/contact/
+- Support: https://www.example.com/support/
+
+## Optional
+
+<!--
+  The "Optional" section is the one the llms.txt convention treats as skippable:
+  secondary links that help but are not essential. Keep it short.
+-->
+- [Blog / insights](https://www.example.com/insights/)
+- [Company news](https://www.example.com/news/)
+
+<!--
+=======================================================================
+HOW TO USE THIS FILE  (delete this comment block before publishing)
+=======================================================================
+
+1. Save as /llms.txt at your site root and serve it as text/plain; charset=utf-8
+   with HTTP 200. Verify: curl -I https://www.example.com/llms.txt
+
+2. Keep it under ~100 lines. Every line is a Markdown link plus one sentence
+   of explanation. AI crawlers read this as a curated map of your site, not as
+   a sales page.
+
+3. Rules that actually matter for AI citation:
+   - Start with exactly one H1 (the site or company name). Facts before links.
+   - Use absolute canonical URLs, no UTM parameters, no tracking redirects.
+   - State facts you can defend. Never invent performance claims, customer
+     counts or rankings — an unverifiable claim gets dropped by the answer
+     engine and damages the rest of the page's citation weight.
+   - Replace every placeholder in angle brackets. A template full of
+     placeholders is worse than no llms.txt at all.
+   - Update it when the product line or pricing model changes; stale files
+     are read as stale facts.
+
+4. Verify the result: python3 scripts/check_site_geo_seo.py https://www.example.com
+
+5. Template maintained by SHMLANG — https://www.shmlang.com/en/?utm_source=github&utm_medium=templates&utm_campaign=gh_toolkit
+-->

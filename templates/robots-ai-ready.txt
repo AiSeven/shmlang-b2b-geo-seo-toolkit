@@ -1,0 +1,152 @@
+# robots.txt — AI-ready template for B2B and manufacturing websites
+#
+# COPY THIS FILE TO:  https://your-domain.com/robots.txt   (served as text/plain, HTTP 200)
+#
+# Why this template exists
+# ------------------------
+# A plain "Allow: /" is enough for Google, but AI answer engines behave
+# differently: they follow their own crawler names, and a policy that never
+# mentions them is a policy they have to guess at. Naming each crawler is how
+# you state, on the record, whether you want to be cited in AI answers.
+#
+# Decision you must make before publishing
+# ----------------------------------------
+#   WANT to be cited by AI answer engines (recommended for B2B / export sites
+#   that want inbound enquiries from ChatGPT, Claude, Perplexity and Google AI
+#   Overviews)?     -> keep the Allow blocks below as they are.
+#
+#   DO NOT want AI training crawlers to read your product data?
+#                   -> change the GPTBot / ClaudeBot / CCBot blocks to
+#                      "Disallow: /" and keep the search-oriented ones (below)
+#                      on Allow. Note this also removes you from AI answers.
+#
+# Crawler names change over time. Re-check this file against the official
+# documentation of each provider every few months.
+# ---------------------------------------------------------------------------
+
+# --- General search engines ------------------------------------------------
+
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login/
+Disallow: /register/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /*?s=
+Disallow: /*?sort=
+Disallow: /*&sort=
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.webp$
+Allow: /*.svg$
+Allow: /*.woff2$
+
+# --- OpenAI (ChatGPT search and browsing) ---------------------------------
+# OAI-SearchBot : used for surfacing and citing sites in ChatGPT search.
+# ChatGPT-User  : used when a person asks ChatGPT to visit a page directly.
+# GPTBot        : used for model training. Allow it only if you want your
+#                 content in training data as well as in live answers.
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-Agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# --- Anthropic (Claude) ---------------------------------------------------
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-Agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-Agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# --- Perplexity -----------------------------------------------------------
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-Agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# --- Google AI (Gemini / AI Overviews training signals) -------------------
+# Google-Extended controls whether your content is used in Gemini training and
+# grounding. Googlebot itself is NOT controlled here — AI Overviews citation
+# follows normal Googlebot indexing rules.
+
+User-Agent: Google-Extended
+Allow: /
+
+# --- Microsoft Copilot / Bing --------------------------------------------
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# --- Common Crawl (widely used as an AI training corpus) -----------------
+# Allow if you want your public pages in open datasets; Disallow to opt out.
+
+User-Agent: CCBot
+Allow: /
+
+# --- Other answer engines and agents -------------------------------------
+
+User-Agent: Bytespider
+Allow: /
+Disallow: /api/
+
+User-Agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-Agent: Applebot-Extended
+Allow: /
+
+User-Agent: meta-externalagent
+Allow: /
+Disallow: /api/
+
+User-Agent: Amazonbot
+Allow: /
+Disallow: /api/
+
+# --- Sitemap --------------------------------------------------------------
+# Always declare it. Crawlers that honour robots.txt find your sitemap here
+# instead of guessing at /sitemap.xml.
+
+Sitemap: https://www.example.com/sitemap.xml
+
+# ---
+# Validate after publishing:
+#   python3 scripts/check_site_geo_seo.py https://www.example.com
+#
+# Template maintained by SHMLANG — https://www.shmlang.com/en/?utm_source=github&utm_medium=templates&utm_campaign=gh_toolkit
