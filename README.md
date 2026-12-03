@@ -98,14 +98,16 @@ jobs:
         run: python3 scripts/check_site_geo_seo.py https://your-domain.com --no-colour
 ```
 
-## The four templates
+## Templates & scripts
 
 | File | What it is | Where it goes |
 |------|-----------|---------------|
 | `templates/llms.txt` | Curated map of your site for AI answer engines, with field-by-field comments | `/llms.txt` at the site root |
 | `templates/robots-ai-ready.txt` | `robots.txt` with explicit allow rules per AI crawler and a sitemap declaration | `/robots.txt` |
 | `templates/schema-b2b-product-faq.json` | `Organization` + `WebSite` + `BreadcrumbList` + `Product` + `FAQPage` as one `@graph` | `<script type="application/ld+json">` in `<head>` |
-| `scripts/check_site_geo_seo.py` | The checker | Anywhere with Python 3.8+ |
+| `scripts/check_site_geo_seo.py` | The GEO/SEO site checker | Anywhere with Python 3.8+ |
+| `templates/agent-skill-manifest.json` | Enterprise AI Agent Skill governance contract (intake gate, atomic boundary, least-privilege permissions, fallback & SLO) | Your Skill repository / CI pipeline |
+| `scripts/validate_skill_manifest.py` | Zero-dependency CI validator for AI Agent Skill governance manifests | Anywhere with Python 3.8+ |
 
 Every template is commented with the reasoning, not just the markup. The placeholders are in `<angle brackets>` — replace all of them before publishing.
 
@@ -141,6 +143,7 @@ It is a pre-flight check, not a replacement for a keyword and backlink platform.
 
 - [SHMLANG English site](https://www.shmlang.com/en/?utm_source=github&utm_medium=readme&utm_campaign=gh_toolkit) — website engineering, Google SEO and GEO for B2B and export manufacturers.
 - [SHMLANG 中文站](https://www.shmlang.com/zh/?utm_source=github&utm_medium=readme&utm_campaign=gh_toolkit) — 站内 500+ 篇双语技术洞察。
+- [Enterprise AI Agent & Skill Governance (ZH)](https://www.shmlang.com/zh/note/enterprise-ai-agent-skill-governance/?utm_source=github&utm_medium=readme&utm_campaign=gh_toolkit) — permissions, versioning, approval gates, and fallback SLOs for production Agent Skills.
 
 ## License
 
