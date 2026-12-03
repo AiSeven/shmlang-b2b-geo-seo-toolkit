@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0.0",
+  "skill_id": "b2b.lead.enrich_and_qualify",
+  "display_name": "B2B Lead Qualification & Enrichment Skill",
+  "version": "1.2.0",
+  "owner": {
+    "business_owner": "revops-lead@example.com",
+    "tech_owner": "ai-platform@example.com",
+    "business_impact_score": 4
+  },
+  "intake_gate": {
+    "reviewed_at": "2026-12-03",
+    "reviewer": "architecture-committee",
+    "status": "approved",
+    "overlap_ratio_checked": 0.12,
+    "overlap_threshold": 0.30,
+    "problem_statement": "Within 2 minutes of a B2B inquiry form submission, normalize company domain, fetch public firmographic fields, and return a structured qualification score without sending any external email."
+  },
+  "atomic_boundary": {
+    "single_responsibility": "Enrich and score one inbound B2B lead record from read-only CRM and public company lookup sources.",
+    "explicit_non_goals": [
+      "Do not send outbound emails or Slack notifications directly",
+      "Do not modify CRM deal stages or pricing quotes",
+      "Do not override opt-out compliance flags"
+    ]
+  },
+  "io_contract": {
+    "input_schema": {
+      "type": "object",
+      "required": ["lead_id", "company_domain", "country_code", "opt_out"],
+      "properties": {
+        "lead_id": { "type": "string", "minLength": 4 },
+        "company_domain": { "type": "string", "format": "hostname" },
+        "country_code": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "opt_out": { "type": "boolean" }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "execution_status",
+        "lead_id",
+        "qualification_tier",
+        "missing_fields",
+        "degraded_mode",
+        "audit_trace_id"
+      ],
+      "properties": {
+        "execution_status": {
+          "type": "string",
+          "enum": ["success", "partial", "failed", "escalated"]
+        },
+        "lead_id": { "type": "string" },
+        "qualification_tier": {
+          "type": "string",
+          "enum": ["A", "B", "C", "unscored"]
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "conflict_detail": {
+          "type": "object",
+          "properties": {
+            "rule_id": { "type": "string" },
+            "affected_count": { "type": "integer" }
+          }
+        },
+        "degraded_mode": { "type": "boolean" },
+        "audit_trace_id": { "type": "string" }
+      }
+    }
+  },
+  "permissions": {
+    "principle": "least_privilege",
+    "tools": [
+      {
+        "tool_name": "crm.leads.read",
+        "access": "read_only",
+        "rate_limit_per_min": 60
+      },
+      {
+        "tool_name": "company.registry.lookup",
+        "access": "read_only",
+        "rate_limit_per_min": 30
+      }
+    ],
+    "forbidden_tools": [
+      "mail.smtp.send",
+      "crm.deals.write",
+      "billing.invoice.create"
+    ]
+  },
+  "approval_gate": {
+    "requires_human_approval": false,
+    "escalate_when": [
+      "input.opt_out == true",
+      "batch_opt_out_ratio > 0.05",
+      "missing_fields.length >= 3"
+    ],
+    "human_fallback_sla_minutes": 30
+  },
+  "resilience_and_fallback": {
+    "timeout_ms": 4000,
+    "max_retries": 3,
+    "on_consecutive_timeouts": "degrade_to_static_fallback",
+    "mark_degraded_flag": true,
+    "dead_letter_queue": "dlq.agent.skill.lead_enrich"
+  },
+  "audit_and_observability": {
+    "log_fields": [
+      "audit_trace_id",
+      "skill_id",
+      "version",
+      "execution_status",
+      "latency_ms",
+      "error_code",
+      "retry_count",
+      "degraded_mode"
+    ],
+    "retention_days": 180
+  },
+  "maintenance_slo": {
+    "review_cycle_days": 14,
+    "min_success_rate": 0.85,
+    "max_downstream_block_rate": 0.10,
+    "max_rollbacks_per_cycle": 3,
+    "min_feedback_nps": -20,
+    "rollback_version": "1.1.4"
+  }
+}
