@@ -98,14 +98,16 @@ jobs:
         run: python3 scripts/check_site_geo_seo.py https://your-domain.com --no-colour
 ```
 
-## 四个模板
+## 模板与校验脚本
 
 | 文件 | 是什么 | 放哪里 |
 |------|-------|--------|
 | `templates/llms.txt` | 面向 AI 答案引擎的站点导读，带逐字段注释 | 站点根目录 `/llms.txt` |
 | `templates/robots-ai-ready.txt` | 按 AI 爬虫逐一放行并声明 sitemap 的 `robots.txt` | `/robots.txt` |
 | `templates/schema-b2b-product-faq.json` | `Organization` + `WebSite` + `BreadcrumbList` + `Product` + `FAQPage` 合成一个 `@graph` | `<head>` 内的 `<script type="application/ld+json">` |
-| `scripts/check_site_geo_seo.py` | 检查脚本 | 任意装有 Python 3.8+ 的地方 |
+| `scripts/check_site_geo_seo.py` | 站点 GEO/SEO 检查脚本 | 任意装有 Python 3.8+ 的地方 |
+| `templates/agent-skill-manifest.json` | 企业 AI Agent Skill 治理声明模板（准入检查、原子边界、最小权限、降级与维护 SLO） | Skill 仓库 / CI 流水线 |
+| `scripts/validate_skill_manifest.py` | 零依赖 AI Agent Skill 治理清单 CI 校验脚本 | 任意装有 Python 3.8+ 的地方 |
 
 每个模板注释里写的是**为什么**这么写，不只是怎么写。占位符统一用 `<尖括号>`，发布前请全部替换。
 
@@ -141,6 +143,7 @@ jobs:
 
 - [SHMLANG 中文站](https://www.shmlang.com/zh/?utm_source=github&utm_medium=readme&utm_campaign=gh_toolkit) —— 面向 B2B、外贸与制造业的网站工程、Google SEO 与 GEO。
 - [SHMLANG English site](https://www.shmlang.com/en/?utm_source=github&utm_medium=readme&utm_campaign=gh_toolkit) —— 500+ bilingual technical notes on the same topics.
+- [企业 AI Agent 与 Skill 治理：权限、版本和审批](https://www.shmlang.com/zh/note/enterprise-ai-agent-skill-governance/?utm_source=github&utm_medium=readme&utm_campaign=gh_toolkit) —— 生产级 Skill 封装、审批门禁与降级回滚规范。
 
 ## 许可证
 
